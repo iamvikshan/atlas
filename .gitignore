@@ -3,5 +3,4 @@ plans/
 .env
 .env.local
 scripts/bootstrap.sh
-.husky/_/
 node_modules/
