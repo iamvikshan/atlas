@@ -1,0 +1,45 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/hooks.schema.json",
+  "hooks": {
+    "SessionStart": [
+      {
+        "command": "bun",
+        "args": [
+          "run",
+          "${PLUGIN_ROOT}/scripts/hooks/portable.ts",
+          "session-start"
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "command": "bun",
+        "args": [
+          "run",
+          "${PLUGIN_ROOT}/scripts/hooks/portable.ts",
+          "prompt-submit"
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "command": "bun",
+        "args": [
+          "run",
+          "${PLUGIN_ROOT}/scripts/hooks/portable.ts",
+          "pre-tool-use"
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "command": "bun",
+        "args": [
+          "run",
+          "${PLUGIN_ROOT}/scripts/hooks/portable.ts",
+          "post-tool-use"
+        ]
+      }
+    ]
+  }
+}

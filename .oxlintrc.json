@@ -1,0 +1,69 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "plugins": ["import", "typescript", "unicorn", "jsdoc", "promise"],
+  "env": { "es2024": true },
+  "settings": { "jsdoc": { "mode": "typescript" } },
+  "ignorePatterns": [".agents/**", "node_modules/**", "skills/**"],
+  "rules": {
+    "eslint/no-void": ["error", { "allowAsStatement": true }],
+    "eslint/no-unneeded-ternary": "error",
+    "eslint/no-duplicate-case": "error",
+    "eslint/no-dupe-else-if": "error",
+    "eslint/complexity": ["error", 15],
+    "eslint/no-console": ["error", { "allow": ["error", "warn", "info"] }],
+    "eslint/no-restricted-imports": [
+      "error",
+      {
+        "patterns": [
+          {
+            "group": ["node:*"],
+            "message": "Use Bun native APIs instead of node:* modules."
+          }
+        ]
+      }
+    ],
+    "typescript/ban-ts-comment": [
+      "error",
+      {
+        "ts-ignore": true,
+        "ts-nocheck": true,
+        "ts-expect-error": "allow-with-description",
+        "minimumDescriptionLength": 10
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "typescript/no-non-null-assertion": "error",
+    "typescript/consistent-type-definitions": ["error", "type"],
+    "typescript/no-empty-function": "error",
+    "typescript/no-unused-vars": [
+      "error",
+      { "argsIgnorePattern": "^_", "varsIgnorePattern": "^_" }
+    ],
+    "unicorn/no-abusive-eslint-disable": "error",
+    "unicorn/no-useless-spread": "error",
+    "unicorn/prefer-module": "error",
+    "unicorn/filename-case": [
+      "error",
+      { "cases": { "camelCase": true }, "ignore": ["^README\\.md$"] }
+    ],
+    "jsdoc/check-access": "error",
+    "jsdoc/check-property-names": "error",
+    "jsdoc/check-tag-names": "error",
+    "jsdoc/empty-tags": "error",
+    "jsdoc/require-param-description": "error",
+    "jsdoc/require-returns-description": "error",
+    "promise/catch-or-return": "error",
+    "promise/always-return": "error",
+    "promise/no-return-wrap": "error",
+    "promise/param-names": "error"
+  },
+  "overrides": [
+    {
+      "files": ["**/*.test.ts", "tests/**", "scripts/**"],
+      "rules": {
+        "eslint/no-console": "off",
+        "typescript/no-empty-function": "off"
+      }
+    }
+  ]
+}

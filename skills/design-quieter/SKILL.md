@@ -1,8 +1,8 @@
 ---
 name: design-quieter
 description: >-
-  Tone down overly bold or visually aggressive designs. Reduces intensity
-  while maintaining design quality and impact.
+  Tone down overly bold or visually aggressive designs. Reduces intensity while
+  maintaining design quality and impact.
 ---
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
@@ -13,8 +13,8 @@ losing effectiveness.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -26,8 +26,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ---
 
@@ -78,18 +77,18 @@ Systematically reduce intensity across these dimensions:
 - **Soften palette**: Replace bright colors with muted, sophisticated tones
 - **Reduce color variety**: Use fewer colors more thoughtfully
 - **Neutral dominance**: Let neutrals do more work, use color as accent so it
-  carries only a small share of the total visual weight (roughly 10% of what
-  the eye notices first)
+  carries only a small share of the total visual weight (roughly 10% of what the
+  eye notices first)
 - **Gentler contrasts**: High contrast only where it matters most
 - **Tinted grays**: Use warm or cool tinted grays instead of pure gray -- adds
   sophistication without loudness
-- **Never gray on color**: If you have gray text on a colored background, use
-  a darker shade of that color or transparency instead
+- **Never gray on color**: If you have gray text on a colored background, use a
+  darker shade of that color or transparency instead
 
 ### Visual Weight Reduction
 
-- **Typography**: Reduce font weights (900 -> 600, 700 -> 500), decrease
-  sizes where appropriate
+- **Typography**: Reduce font weights (900 -> 600, 700 -> 500), decrease sizes
+  where appropriate
 - **Hierarchy through subtlety**: Use weight, size, and space instead of color
   and boldness
 - **White space**: Increase breathing room, reduce density
@@ -101,8 +100,7 @@ Systematically reduce intensity across these dimensions:
   don't serve purpose
 - **Simplify shapes**: Reduce border radius extremes, simplify custom shapes
 - **Reduce layering**: Flatten visual hierarchy where possible
-- **Clean up effects**: Reduce or remove blur effects, glows, multiple
-  shadows
+- **Clean up effects**: Reduce or remove blur effects, glows, multiple shadows
 
 ### Motion Reduction
 
@@ -110,14 +108,13 @@ Systematically reduce intensity across these dimensions:
   gentler easing
 - **Remove decorative animations**: Keep functional motion, remove flourishes
 - **Subtle micro-interactions**: Replace dramatic effects with gentle feedback
-- **Refined easing**: Use ease-out-quart for smooth, understated motion --
-  never bounce or elastic
+- **Refined easing**: Use ease-out-quart for smooth, understated motion -- never
+  bounce or elastic
 - **Remove animations entirely** if they're not serving a clear purpose
 
 ### Composition Refinement
 
-- **Reduce scale jumps**: Smaller contrast between sizes creates calmer
-  feeling
+- **Reduce scale jumps**: Smaller contrast between sizes creates calmer feeling
 - **Align to grid**: Bring rogue elements back into systematic alignment
 - **Even out spacing**: Replace extreme spacing variations with consistent
   rhythm

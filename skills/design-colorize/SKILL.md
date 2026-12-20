@@ -12,8 +12,8 @@ lacking in visual warmth and personality.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -25,8 +25,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 - Additional context for this skill: existing brand colors and semantic color
   expectations.
 
@@ -62,11 +61,10 @@ time. Every color should have a purpose.
 
 Create a purposeful color introduction plan:
 
-- **Color palette**: What colors match the brand/context? (Choose 2-4 colors
-  max beyond neutrals)
+- **Color palette**: What colors match the brand/context? (Choose 2-4 colors max
+  beyond neutrals)
 - **Dominant color**: Which color owns 60% of colored elements?
-- **Accent colors**: Which colors provide contrast and highlights? (30% and
-  10%)
+- **Accent colors**: Which colors provide contrast and highlights? (30% and 10%)
 - **Application strategy**: Where does each color appear and why?
 
 **IMPORTANT**: Color should enhance hierarchy and meaning, not create chaos.
@@ -85,10 +83,10 @@ Add color systematically across these dimensions:
   - Info: Blue tones (sky, ocean, indigo)
   - Neutral: Gray/slate for inactive states
 
-- **Status badges**: Colored backgrounds or borders for states (active,
-  pending, completed, etc.)
-- **Progress indicators**: Colored bars, rings, or charts showing completion
-  or health
+- **Status badges**: Colored backgrounds or borders for states (active, pending,
+  completed, etc.)
+- **Progress indicators**: Colored bars, rings, or charts showing completion or
+  health
 
 ### Accent Color Application
 
@@ -152,15 +150,12 @@ Ensure color addition improves rather than overwhelms:
 
 - **Contrast ratios**: Ensure WCAG compliance (4.5:1 for text, 3:1 for UI
   components)
-- **Don't rely on color alone**: Use icons, labels, or patterns alongside
-  color
-- **Test for color blindness**: Verify red/green combinations work for all
-  users
+- **Don't rely on color alone**: Use icons, labels, or patterns alongside color
+- **Test for color blindness**: Verify red/green combinations work for all users
 
 ### Cohesion
 
-- **Consistent palette**: Use colors from defined palette, not arbitrary
-  choices
+- **Consistent palette**: Use colors from defined palette, not arbitrary choices
 - **Systematic application**: Same color meanings throughout (green always =
   success)
 - **Temperature consistency**: Warm palette stays warm, cool stays cool

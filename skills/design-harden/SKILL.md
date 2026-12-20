@@ -1,9 +1,9 @@
 ---
 name: design-harden
 description: >-
-  Improve interface resilience through better error handling, i18n support,
-  text overflow handling, and edge case management. Makes interfaces robust
-  and production-ready against real-world usage.
+  Improve interface resilience through better error handling, i18n support, text
+  overflow handling, and edge case management. Makes interfaces robust and
+  production-ready against real-world usage.
 ---
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
@@ -13,8 +13,8 @@ and real-world usage scenarios that break idealized designs.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -26,8 +26,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Assess Hardening Needs
 

@@ -8,13 +8,13 @@ description: >-
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
 
-Create or improve onboarding experiences that help users understand, adopt,
-and succeed with the product quickly.
+Create or improve onboarding experiences that help users understand, adopt, and
+succeed with the product quickly.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -26,8 +26,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ### Delight Anti-Slop Mapping
 
@@ -52,8 +51,7 @@ Understand what users need to learn and why:
    - What's their experience level? (Beginners, power users, mixed?)
    - What's their motivation? (Excited and exploring? Required by work?)
    - What's their time commitment? (5 minutes? 30 minutes?)
-   - What alternatives do they know? (Coming from competitor? New to
-     category?)
+   - What alternatives do they know? (Coming from competitor? New to category?)
 
 3. **Define success**:
    - What's the minimum users need to learn to be successful?
@@ -134,8 +132,7 @@ Create appropriate onboarding for the context:
 
 ### Feature Discovery & Adoption
 
-**Empty States**:
-Instead of blank space, show:
+**Empty States**: Instead of blank space, show:
 
 - What will appear here (description + screenshot/illustration)
 - Why it's valuable
@@ -190,8 +187,8 @@ Projects help you organize your work and collaborate with your team.
 **Best practices**:
 
 - Interactive > passive (let users click real buttons)
-- Focus on workflow, not features ("Create a project" not "This is the
-  project button")
+- Focus on workflow, not features ("Create a project" not "This is the project
+  button")
 - Provide sample data so actions work
 
 ### Interactive Tutorials
@@ -263,22 +260,21 @@ Illustration or icon (not just text on blank page)
 
 ### Technical approaches:
 
-**Tooltip libraries**: Tippy.js, Popper.js
-**Tour libraries**: Intro.js, Shepherd.js, React Joyride
-**Modal patterns**: Focus trap, backdrop, ESC to close
-**Progress tracking**: LocalStorage for "seen" states
-**Analytics**: Track completion, drop-off points
+**Tooltip libraries**: Tippy.js, Popper.js **Tour libraries**: Intro.js,
+Shepherd.js, React Joyride **Modal patterns**: Focus trap, backdrop, ESC to
+close **Progress tracking**: LocalStorage for "seen" states **Analytics**: Track
+completion, drop-off points
 
 **Storage patterns**:
 
 ```javascript
 // Track which onboarding steps user has seen
-localStorage.setItem('onboarding-completed', 'true')
-localStorage.setItem('feature-tooltip-seen-reports', 'true')
+localStorage.setItem("onboarding-completed", "true")
+localStorage.setItem("feature-tooltip-seen-reports", "true")
 ```
 
-**IMPORTANT**: Don't show same onboarding twice (annoying). Track completion
-and respect dismissals.
+**IMPORTANT**: Don't show same onboarding twice (annoying). Track completion and
+respect dismissals.
 
 **NEVER**:
 
@@ -298,11 +294,10 @@ Test with real users:
 - **Time to completion**: Can users complete onboarding quickly?
 - **Comprehension**: Do users understand after completing?
 - **Action**: Do users take desired next step?
-- **Skip rate**: Are too many users skipping? (Maybe it's too long/not
-  valuable)
+- **Skip rate**: Are too many users skipping? (Maybe it's too long/not valuable)
 - **Completion rate**: Are users completing? (If low, simplify)
 - **Time to value**: How long until users get first value?
 
-Remember: You're a product educator with excellent teaching instincts. Get
-users to their "aha moment" as quickly as possible. Teach the essential, make
-it contextual, respect user time and intelligence.
+Remember: You're a product educator with excellent teaching instincts. Get users
+to their "aha moment" as quickly as possible. Teach the essential, make it
+contextual, respect user time and intelligence.

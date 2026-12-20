@@ -1,27 +1,24 @@
 {
   "plugin": {
     "name": "atlas",
-    "version": "2.0.2",
-    "description": "Multi-agent orchestration system for GitHub Copilot -- planning, implementation, review, and commit through intelligent agent delegation",
+    "version": "3.0.0",
+    "description": "Portable agent plugin with GitHub Copilot adapters for planning, implementation, review, and developer workflows",
     "author": "vikshan",
     "repository": "https://github.com/iamvikshan/atlas",
     "license": "MIT"
   },
+  "runtime": {
+    "engine": "bun",
+    "minVersion": "1.5.0"
+  },
   "agents": {
-    "total": 10,
-    "definitions": [
-      "atlas",
-      "aurora",
-      "ekko",
-      "forge",
-      "killua",
-      "metis",
-      "nova",
-      "oracle",
-      "prometheus",
-      "sentry"
-    ],
-    "path": "agents/",
+    "total": 4,
+    "definitions": ["atlas", "prometheus", "killua", "sentry"],
+    "path": "com.github.copilot/agents/",
+    "adapters": {
+      "antigravity": "agents/",
+      "codex": ".codex/agents/"
+    },
     "fileType": ".agent.md"
   },
   "skills": {
@@ -73,42 +70,25 @@
       "PreCompact",
       "Stop"
     ],
-    "scripts": {
-      "total": 10,
-      "unix": [
-        "atlas-hook.sh",
-        "check-design-command-sync.sh",
-        "check-design-protocol.sh",
-        "comment-checker.sh",
-        "pre-compact.sh",
-        "pre-tool-use.sh",
-        "prompt-submit.sh",
-        "session-start.sh",
-        "session-stop.sh",
-        "write-guard.sh"
-      ],
-      "windows": [
-        "atlas-hook.ps1",
-        "check-design-command-sync.ps1",
-        "comment-checker.ps1",
-        "pre-compact.ps1",
-        "prompt-submit.ps1",
-        "session-start.ps1",
-        "session-stop.ps1",
-        "write-guard.ps1"
-      ]
-    },
-    "path": "scripts/hooks/",
-    "config": "hooks/quality.json"
+    "portable_config": "hooks.json",
+    "entrypoint": "scripts/hooks/portable.ts",
+    "dispatcher": "scripts/hooks/run.ts",
+    "config": "com.github.copilot/hooks/hooks.json"
   },
-  "languages": ["markdown", "json", "shell", "powershell"],
+  "languages": ["typescript", "markdown", "json", "toml"],
   "conventions": {
-    "naming": "kebab-case",
+    "naming": "camelCase for .ts, kebab-case for markdown/skills",
     "documentation": "markdown",
     "emojis": "forbidden",
     "frontmatter": "yaml"
   },
-  "quality_gates": ["check-design-command-sync", "check-design-protocol"],
-  "verified_by": "oracle-review",
-  "verified_at": "2026-06-04"
+  "quality_gates": [
+    "bun check",
+    "oxlint",
+    "bun fmt --check",
+    "bun test",
+    "validatePlugin",
+    "checkDesignCommandSync",
+    "checkDesignProtocol"
+  ]
 }

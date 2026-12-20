@@ -9,13 +9,13 @@ description: >-
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
 
 Conduct a holistic design critique, evaluating whether the interface actually
-works -- not just technically, but as a designed experience. Think like a
-design director giving feedback.
+works -- not just technically, but as a designed experience. Think like a design
+director giving feedback.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -27,8 +27,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Design Critique
 
@@ -39,14 +38,13 @@ Evaluate the interface across these dimensions:
 **This is the most important check.** Does this look like every other
 AI-generated interface from 2024-2025?
 
-Review the design against ALL the **DON'T** guidelines in the
-`frontend-design` skill -- they are the fingerprints of AI-generated work.
-Check for the AI color palette, gradient text, dark mode with glowing accents,
-glassmorphism, hero metric layouts, identical card grids, generic fonts, and
-all other tells.
+Review the design against ALL the **DON'T** guidelines in the `frontend-design`
+skill -- they are the fingerprints of AI-generated work. Check for the AI color
+palette, gradient text, dark mode with glowing accents, glassmorphism, hero
+metric layouts, identical card grids, generic fonts, and all other tells.
 
-**The test**: If you showed this to someone and said "AI made this," would
-they believe you immediately? If yes, that's the problem.
+**The test**: If you showed this to someone and said "AI made this," would they
+believe you immediately? If yes, that's the problem.
 
 ### 2. Visual Hierarchy
 
@@ -67,8 +65,8 @@ they believe you immediately? If yes, that's the problem.
 
 - What emotion does this interface evoke? Is that intentional?
 - Does it match the brand personality?
-- Does it feel trustworthy, approachable, premium, playful -- whatever it
-  should feel?
+- Does it feel trustworthy, approachable, premium, playful -- whatever it should
+  feel?
 - Would the target user feel "this is for me"?
 
 ### 5. Discoverability & Affordance
@@ -97,8 +95,8 @@ they believe you immediately? If yes, that's the problem.
 - Is color used to communicate, not just decorate?
 - Does the palette feel cohesive?
 - Are accent colors drawing attention to the right things?
-- Does it work for colorblind users? (not just technically -- does meaning
-  still come through?)
+- Does it work for colorblind users? (not just technically -- does meaning still
+  come through?)
 
 ### 9. States & Edge Cases
 
@@ -120,8 +118,8 @@ Structure your feedback as a design director would:
 
 ### Anti-Patterns Verdict
 
-**Start here.** Pass/fail: Does this look AI-generated? List specific tells
-from the skill's Anti-Patterns section. Be brutally honest.
+**Start here.** Pass/fail: Does this look AI-generated? List specific tells from
+the skill's Anti-Patterns section. Be brutally honest.
 
 ### Overall Impression
 
@@ -141,12 +139,12 @@ For each issue:
 - **What**: Name the problem clearly
 - **Why it matters**: How this hurts users or undermines goals
 - **Fix**: What to do about it (be concrete)
-- **Command**: Which command to use (prefer: /design-audit,
-  /design-normalize, /design-harden, /design-polish, /design-help,
-  /design-critique, /design-clarify, /design-adapt, /design-optimize,
-  /design-animate, /design-extract, /design-onboard, /design-colorize,
-  /design-bolder, /design-quieter, /design-arrange, /design-typeset,
-  /design-overdrive, /frontend-design)
+- **Command**: Which command to use (prefer: /design-audit, /design-normalize,
+  /design-harden, /design-polish, /design-help, /design-critique,
+  /design-clarify, /design-adapt, /design-optimize, /design-animate,
+  /design-extract, /design-onboard, /design-colorize, /design-bolder,
+  /design-quieter, /design-arrange, /design-typeset, /design-overdrive,
+  /frontend-design)
 
 ### Minor Observations
 
@@ -167,5 +165,4 @@ Provocative questions that might unlock better solutions:
 - Say what's wrong AND why it matters to users
 - Give concrete suggestions, not just "consider exploring..."
 - Prioritize ruthlessly -- if everything is important, nothing is
-- Don't soften criticism -- developers need honest feedback to ship great
-  design
+- Don't soften criticism -- developers need honest feedback to ship great design

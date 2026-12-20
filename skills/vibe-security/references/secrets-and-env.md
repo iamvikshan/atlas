@@ -2,17 +2,21 @@
 
 ## Hardcoded Credentials
 
-Never hardcode API keys, tokens, passwords, or credentials in source code. This includes:
+Never hardcode API keys, tokens, passwords, or credentials in source code. This
+includes:
 
 - Strings that look like API keys in source files
 - Connection strings with embedded passwords
 - Private keys or certificates in the repo
 
-If a secret was ever committed to Git history, consider it compromised — deleting the file doesn't remove it from history. The key must be rotated immediately. Run `gitleaks detect` to scan for leaked secrets.
+If a secret was ever committed to Git history, consider it compromised —
+deleting the file doesn't remove it from history. The key must be rotated
+immediately. Run `gitleaks detect` to scan for leaked secrets.
 
 ## Client-Side Environment Variable Prefixes
 
-These prefixes cause env vars to be inlined into the client bundle at build time. Everything in the bundle is visible to anyone:
+These prefixes cause env vars to be inlined into the client bundle at build
+time. Everything in the bundle is visible to anyone:
 
 | Framework           | Client Prefix  | Danger                                |
 | ------------------- | -------------- | ------------------------------------- |
@@ -39,13 +43,18 @@ These prefixes cause env vars to be inlined into the client bundle at build time
 
 ## .gitignore
 
-Ensure `.env`, `.env.local`, `.env.*.local`, and any file containing secrets is in `.gitignore` **before the first commit**. Check that `.env.example` or `.env.sample` files contain only placeholder values, not real keys.
+Ensure `.env`, `.env.local`, `.env.*.local`, and any file containing secrets is
+in `.gitignore` **before the first commit**. Check that `.env.example` or
+`.env.sample` files contain only placeholder values, not real keys.
 
 ## Detection Tips
 
 When auditing, search for:
 
 - Files named `.env` that are tracked by git (`git ls-files | grep .env`)
-- Strings matching common key patterns: `sk_live_`, `sk_test_`, `AKIA`, `ghp_`, `glpat-`, `xoxb-`, `Bearer `
-- `process.env.NEXT_PUBLIC_` or `import.meta.env.VITE_` referencing anything with "secret", "private", "service", or "key" in the name
-- Hardcoded URLs containing credentials (e.g., `postgresql://user:password@host`)
+- Strings matching common key patterns: `sk_live_`, `sk_test_`, `AKIA`, `ghp_`,
+  `glpat-`, `xoxb-`, `Bearer `
+- `process.env.NEXT_PUBLIC_` or `import.meta.env.VITE_` referencing anything
+  with "secret", "private", "service", or "key" in the name
+- Hardcoded URLs containing credentials (e.g.,
+  `postgresql://user:password@host`)

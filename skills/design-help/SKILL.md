@@ -12,8 +12,8 @@ installed Atlas design command set as the canonical source of truth.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -25,8 +25,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Canonical Command Map
 
@@ -60,9 +59,8 @@ Use this map to choose commands based on user intent.
 2. Map the user goal to one primary command from the canonical map.
 3. Add supporting commands only when the request clearly spans multiple
    concerns.
-4. Prefer workflow order for implementation tasks:
-   `/design-audit` -> `/design-normalize` -> `/design-harden` ->
-   `/design-polish`.
+4. Prefer workflow order for implementation tasks: `/design-audit` ->
+   `/design-normalize` -> `/design-harden` -> `/design-polish`.
 5. If uncertainty remains, run `/design-help` again and provide a concise
    rationale for the selected command sequence.
 

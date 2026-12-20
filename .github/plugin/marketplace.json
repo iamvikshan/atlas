@@ -1,22 +1,17 @@
 {
   "name": "atlas",
-  "owner": {
-    "name": "vikshan"
-  },
+  "owner": { "name": "vikshan" },
   "metadata": {
     "description": "Atlas multi-agent orchestration system for GitHub Copilot",
-    "version": "2.0.2",
+    "version": "3.0.0",
     "pluginRoot": "."
   },
   "plugins": [
     {
       "name": "atlas",
-      "description": "Multi-agent orchestration system for GitHub Copilot -- planning, implementation, review, and commit through intelligent agent delegation",
-      "version": "2.0.2",
-      "author": {
-        "name": "vikshan",
-        "url": "https://github.com/iamvikshan"
-      },
+      "description": "Multi-agent orchestration system for GitHub Copilot -- planning, implementation, review, and commit through streamlined agent delegation",
+      "version": "3.0.0",
+      "author": { "name": "vikshan", "url": "https://github.com/iamvikshan" },
       "homepage": "https://github.com/iamvikshan/atlas",
       "repository": "https://github.com/iamvikshan/atlas",
       "license": "MIT",
@@ -29,10 +24,10 @@
       ],
       "category": "developer-tools",
       "tags": ["vscode", "copilot", "plugin", "agents", "hooks", "mcp"],
-      "agents": "agents/",
+      "agents": "com.github.copilot/agents/",
       "skills": "skills/",
-      "hooks": "hooks/quality.json",
-      "mcpServers": "plugins/.mcp.jsonc",
+      "hooks": "com.github.copilot/hooks/hooks.json",
+      "mcpServers": "mcp.json",
       "strict": true,
       "source": "."
     }

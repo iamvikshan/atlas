@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "bash": "bash \"${PLUGIN_ROOT}/scripts/hooks/launch.sh\" session-start",
+        "powershell": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/scripts/hooks/launch.ps1\" session-start",
+        "timeoutSec": 10
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "bash": "bash \"${PLUGIN_ROOT}/scripts/hooks/launch.sh\" prompt-submit",
+        "powershell": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/scripts/hooks/launch.ps1\" prompt-submit",
+        "timeoutSec": 5
+      }
+    ],
+    "PreToolUse": [
+      {
+        "type": "command",
+        "matcher": "execute/runInTerminal|execute/createAndRunTask|run_command|runInTerminal|bash|Bash|editFiles|edit/editFiles|replace_string_in_file|multi_replace_string_in_file|write_to_file|replace_file_content|multi_replace_file_content|Edit|Write",
+        "bash": "bash \"${PLUGIN_ROOT}/scripts/hooks/launch.sh\" pre-tool-use",
+        "powershell": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/scripts/hooks/launch.ps1\" pre-tool-use",
+        "timeoutSec": 10
+      }
+    ],
+    "PostToolUse": [
+      {
+        "type": "command",
+        "matcher": "editFiles|edit/editFiles|create_file|edit/createFile|replace_string_in_file|multi_replace_string_in_file|write_to_file|replace_file_content|multi_replace_file_content|Edit|Write",
+        "bash": "bash \"${PLUGIN_ROOT}/scripts/hooks/launch.sh\" post-tool-use",
+        "powershell": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/scripts/hooks/launch.ps1\" post-tool-use",
+        "timeoutSec": 10
+      }
+    ],
+    "PreCompact": [
+      {
+        "type": "command",
+        "bash": "bash \"${PLUGIN_ROOT}/scripts/hooks/launch.sh\" pre-compact",
+        "powershell": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/scripts/hooks/launch.ps1\" pre-compact",
+        "timeoutSec": 10
+      }
+    ],
+    "Stop": [
+      {
+        "type": "command",
+        "bash": "bash \"${PLUGIN_ROOT}/scripts/hooks/launch.sh\" session-stop",
+        "powershell": "powershell.exe -NoProfile -NonInteractive -ExecutionPolicy Bypass -File \"${PLUGIN_ROOT}/scripts/hooks/launch.ps1\" session-stop",
+        "timeoutSec": 10
+      }
+    ]
+  }
+}

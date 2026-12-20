@@ -32,8 +32,8 @@ module/
 
 - `terraform.tfvars` belongs ONLY in compositions (environment-specific root
   modules), never in reusable modules.
-- One resource type per file is acceptable for large modules (e.g.,
-  `iam.tf`, `networking.tf`), but keep the four core files present.
+- One resource type per file is acceptable for large modules (e.g., `iam.tf`,
+  `networking.tf`), but keep the four core files present.
 
 **Incorrect:**
 
@@ -83,8 +83,8 @@ output "instance_public_ip" {
 
 ## 2. Naming Rules
 
-- Use `_` (underscore) in all Terraform identifiers: resource names, data
-  source names, variable names, output names, locals.
+- Use `_` (underscore) in all Terraform identifiers: resource names, data source
+  names, variable names, output names, locals.
 - Use `-` (hyphen) only in human-facing string values: DNS names, S3 bucket
   names, tag values.
 - Use **singular nouns** for resource and module names.
@@ -123,7 +123,8 @@ resource "aws_instance" "this" {
 Variables follow a consistent field ordering. Every variable MUST have a
 `description`.
 
-**Field order:** `type` -> `description` -> `default` -> `sensitive` -> `validation`
+**Field order:** `type` -> `description` -> `default` -> `sensitive` ->
+`validation`
 
 Use plural form for collection variables.
 
@@ -160,8 +161,8 @@ variable "database_password" {
 
 ## 4. Output Naming Pattern
 
-Outputs follow the pattern: `{resource_name}_{resource_type}_{attribute}`.
-Every output MUST have a `description`.
+Outputs follow the pattern: `{resource_name}_{resource_type}_{attribute}`. Every
+output MUST have a `description`.
 
 **Incorrect:**
 
@@ -279,8 +280,8 @@ module "vpc" {
 
 ## 7. Remote State
 
-- **Never** commit `*.tfstate` or `*.tfstate.backup` to version control.
-  Add both to `.gitignore`.
+- **Never** commit `*.tfstate` or `*.tfstate.backup` to version control. Add
+  both to `.gitignore`.
 - Use remote state (S3 + DynamoDB, GCS, Terraform Cloud, etc.) from day 1.
 - Prefer **data sources** over `terraform_remote_state` for cross-stack
   references. `terraform_remote_state` exposes the entire state, while data
@@ -326,11 +327,11 @@ resource "aws_instance" "this" {
 
 - **Never** hardcode secrets in `.tf` files, `terraform.tfvars`, or variable
   defaults.
-- Use dynamic provider credentials: OIDC federation, HashiCorp Vault, cloud
-  IAM roles.
+- Use dynamic provider credentials: OIDC federation, HashiCorp Vault, cloud IAM
+  roles.
 - Mark secret variables with `sensitive = true`.
-- Add `*.tfvars` to `.gitignore` in compositions (or use a secrets manager
-  to inject at runtime).
+- Add `*.tfvars` to `.gitignore` in compositions (or use a secrets manager to
+  inject at runtime).
 
 **Incorrect:**
 
@@ -366,8 +367,8 @@ provider "aws" {
 
 ## 9. Module Composition Layers
 
-Terraform modules organize into three tiers. Do NOT deep-chain modules
-(module calling module calling module).
+Terraform modules organize into three tiers. Do NOT deep-chain modules (module
+calling module calling module).
 
 | Layer                     | Purpose                                               | Example                                      |
 | ------------------------- | ----------------------------------------------------- | -------------------------------------------- |
@@ -420,8 +421,7 @@ modules/
 - **Never** combine `count` and `for_each` on the same resource.
 - **Avoid** `length()` in `count` -- if items are removed from the middle,
   index-based resources shift and get destroyed/recreated.
-- `for_each` requires a `map` or `set` of strings. Convert lists with
-  `toset()`.
+- `for_each` requires a `map` or `set` of strings. Convert lists with `toset()`.
 
 **Incorrect:**
 

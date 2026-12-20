@@ -1,9 +1,9 @@
 ---
 name: design-extract
 description: >-
-  Extract and consolidate reusable components, design tokens, and patterns
-  into your design system. Identifies opportunities for systematic reuse and
-  enriches your component library.
+  Extract and consolidate reusable components, design tokens, and patterns into
+  your design system. Identifies opportunities for systematic reuse and enriches
+  your component library.
 ---
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
@@ -13,8 +13,8 @@ consolidate them into the design system for systematic reuse.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -26,29 +26,28 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Discover
 
 Analyze the target area to identify extraction opportunities:
 
-1. **Find the design system**: Locate your design system, component library,
-   or shared UI directory (grep for "design system", "ui", "components",
-   etc.). Understand its structure:
+1. **Find the design system**: Locate your design system, component library, or
+   shared UI directory (grep for "design system", "ui", "components", etc.).
+   Understand its structure:
    - Component organization and naming conventions
    - Design token structure (if any)
    - Documentation patterns
    - Import/export conventions
 
-   **CRITICAL**: If no design system exists, ask before creating one.
-   Understand the preferred location and structure first.
+   **CRITICAL**: If no design system exists, ask before creating one. Understand
+   the preferred location and structure first.
 
 2. **Identify patterns**: Look for:
-   - **Repeated components**: Similar UI patterns used multiple times
-     (buttons, cards, inputs, etc.)
-   - **Hard-coded values**: Colors, spacing, typography, shadows that should
-     be tokens
+   - **Repeated components**: Similar UI patterns used multiple times (buttons,
+     cards, inputs, etc.)
+   - **Hard-coded values**: Colors, spacing, typography, shadows that should be
+     tokens
    - **Inconsistent variations**: Multiple implementations of the same concept
      (3 different button styles)
    - **Reusable patterns**: Layout patterns, composition patterns, interaction

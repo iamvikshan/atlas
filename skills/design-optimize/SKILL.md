@@ -7,13 +7,12 @@ description: >-
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
 
-Identify and fix performance issues to create faster, smoother user
-experiences.
+Identify and fix performance issues to create faster, smoother user experiences.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -25,8 +24,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Assess Performance Issues
 
@@ -41,8 +39,7 @@ Understand current performance and identify problems:
 
 2. **Identify bottlenecks**:
    - What's slow? (Initial load? Interactions? Animations?)
-   - What's causing it? (Large images? Expensive JavaScript? Layout
-     thrashing?)
+   - What's causing it? (Large images? Expensive JavaScript? Layout thrashing?)
    - How bad is it? (Perceivable? Annoying? Blocking?)
    - Who's affected? (All users? Mobile only? Slow connections?)
 
@@ -84,7 +81,7 @@ Create systematic improvement plan:
 
 ```javascript
 // Lazy load heavy component
-const HeavyChart = lazy(() => import('./HeavyChart'))
+const HeavyChart = lazy(() => import("./HeavyChart"))
 ```
 
 **Optimize CSS**:
@@ -104,8 +101,8 @@ const HeavyChart = lazy(() => import('./HeavyChart'))
 
 ```css
 @font-face {
-  font-family: 'CustomFont';
-  src: url('/fonts/custom.woff2') format('woff2');
+  font-family: "CustomFont";
+  src: url("/fonts/custom.woff2") format("woff2");
   font-display: swap;
   unicode-range: U+0020-007F;
 }
@@ -125,13 +122,13 @@ const HeavyChart = lazy(() => import('./HeavyChart'))
 
 ```javascript
 // Bad: Alternating reads and writes (causes reflows)
-elements.forEach(el => {
+elements.forEach((el) => {
   const height = el.offsetHeight
   el.style.height = height * 2
 })
 
 // Good: Batch reads, then batch writes
-const heights = elements.map(el => el.offsetHeight)
+const heights = elements.map((el) => el.offsetHeight)
 elements.forEach((el, i) => {
   el.style.height = heights[i] * 2
 })
@@ -181,8 +178,8 @@ elements.forEach((el, i) => {
 **Intersection Observer**:
 
 ```javascript
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
     if (entry.isIntersecting) {
       // Element is visible, lazy load or animate
     }
@@ -292,8 +289,8 @@ Chrome with fast connection isn't representative.
 - Break functionality while optimizing
 - Use `will-change` everywhere (creates new layers, uses memory)
 - Lazy load above-fold content
-- Optimize micro-optimizations while ignoring major issues (optimize the
-  biggest bottleneck first)
+- Optimize micro-optimizations while ignoring major issues (optimize the biggest
+  bottleneck first)
 - Forget about mobile performance (often slower devices, slower connections)
 
 ## Verify Improvements
@@ -307,6 +304,6 @@ Test that optimizations worked:
 - **No regressions**: Ensure functionality still works
 - **User perception**: Does it _feel_ faster?
 
-Remember: Performance is a feature. Fast experiences feel more responsive,
-more polished, more professional. Optimize systematically, measure ruthlessly,
-and prioritize user-perceived performance.
+Remember: Performance is a feature. Fast experiences feel more responsive, more
+polished, more professional. Optimize systematically, measure ruthlessly, and
+prioritize user-perceived performance.

@@ -1,0 +1,8 @@
+{
+  "servers": {
+    "sequential-thinking": {
+      "transport": "http",
+      "url": "https://remote.mcpservers.org/sequentialthinking/mcp"
+    }
+  }
+}

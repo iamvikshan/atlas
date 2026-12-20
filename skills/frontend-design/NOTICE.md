@@ -1,7 +1,6 @@
 # Attribution
 
-Impeccable
-Copyright 2025 Paul Bakaus
+Impeccable Copyright 2025 Paul Bakaus
 
 This skill is a derivative adaptation of
 [impeccable](https://github.com/pbakaus/impeccable) by Paul Bakaus, licensed

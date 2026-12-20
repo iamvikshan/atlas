@@ -15,11 +15,14 @@ Every interactive element needs these states designed:
 | **Error**    | Invalid state               | Red border, icon, message   |
 | **Success**  | Completed                   | Green check, confirmation   |
 
-**The common miss**: Designing hover without focus, or vice versa. They're different. Keyboard users never see hover states.
+**The common miss**: Designing hover without focus, or vice versa. They're
+different. Keyboard users never see hover states.
 
 ## Focus Rings: Do Them Right
 
-**Never `outline: none` without replacement.** It's an accessibility violation. Instead, use `:focus-visible` when available while keeping `:focus` as the fallback:
+**Never `outline: none` without replacement.** It's an accessibility violation.
+Instead, use `:focus-visible` when available while keeping `:focus` as the
+fallback:
 
 ```css
 button:focus {
@@ -42,15 +45,22 @@ button:focus:not(:focus-visible) {
 
 ## Form Design: The Non-Obvious
 
-**Placeholders aren't labels** -- they disappear on input. Always use visible `<label>` elements. **Validate on blur**, not on every keystroke (exception: password strength). Place errors **below** fields with `aria-describedby` connecting them.
+**Placeholders aren't labels** -- they disappear on input. Always use visible
+`<label>` elements. **Validate on blur**, not on every keystroke (exception:
+password strength). Place errors **below** fields with `aria-describedby`
+connecting them.
 
 ## Loading States
 
-**Optimistic updates**: Show success immediately, rollback on failure. Use for low-stakes actions (likes, follows), not payments or destructive actions. **Skeleton screens > spinners** -- they preview content shape and feel faster than generic spinners.
+**Optimistic updates**: Show success immediately, rollback on failure. Use for
+low-stakes actions (likes, follows), not payments or destructive actions.
+**Skeleton screens > spinners** -- they preview content shape and feel faster
+than generic spinners.
 
 ## Modals: The Inert Approach
 
-Focus trapping in modals used to require complex JavaScript. Now use the `inert` attribute:
+Focus trapping in modals used to require complex JavaScript. Now use the `inert`
+attribute:
 
 ```html
 <!-- When modal is open -->
@@ -66,7 +76,7 @@ Focus trapping in modals used to require complex JavaScript. Now use the `inert`
 Or use the native `<dialog>` element:
 
 ```javascript
-const dialog = document.querySelector('dialog')
+const dialog = document.querySelector("dialog")
 dialog.showModal() // Opens with focus trap, closes on Escape
 ```
 
@@ -82,17 +92,22 @@ For tooltips, dropdowns, and non-modal overlays, use native popovers:
 </div>
 ```
 
-**Benefits**: Light-dismiss (click outside closes), proper stacking, no z-index wars, accessible by default.
+**Benefits**: Light-dismiss (click outside closes), proper stacking, no z-index
+wars, accessible by default.
 
 ## Destructive Actions: Undo > Confirm
 
-**Undo is better than confirmation dialogs** -- users click through confirmations mindlessly. Remove from UI immediately, show undo toast, actually delete after toast expires. Use confirmation only for truly irreversible actions (account deletion), high-cost actions, or batch operations.
+**Undo is better than confirmation dialogs** -- users click through
+confirmations mindlessly. Remove from UI immediately, show undo toast, actually
+delete after toast expires. Use confirmation only for truly irreversible actions
+(account deletion), high-cost actions, or batch operations.
 
 ## Keyboard Navigation Patterns
 
 ### Roving Tabindex
 
-For component groups (tabs, menu items, radio groups), one item is tabbable; arrow keys move within:
+For component groups (tabs, menu items, radio groups), one item is tabbable;
+arrow keys move within:
 
 ```html
 <div role="tablist">
@@ -102,11 +117,13 @@ For component groups (tabs, menu items, radio groups), one item is tabbable; arr
 </div>
 ```
 
-Arrow keys move `tabindex="0"` between items. Tab moves to the next component entirely.
+Arrow keys move `tabindex="0"` between items. Tab moves to the next component
+entirely.
 
 ### Skip Links
 
-Provide skip links (`<a href="#main-content">Skip to main content</a>`) for keyboard users to jump past navigation. Hide off-screen, show on focus.
+Provide skip links (`<a href="#main-content">Skip to main content</a>`) for
+keyboard users to jump past navigation. Hide off-screen, show on focus.
 
 ## Gesture Discoverability
 
@@ -120,4 +137,6 @@ Don't rely on gestures as the only way to perform actions.
 
 ---
 
-**Avoid**: Removing focus indicators without alternatives. Using placeholder text as labels. Touch targets <44x44px. Generic error messages. Custom controls without ARIA/keyboard support.
+**Avoid**: Removing focus indicators without alternatives. Using placeholder
+text as labels. Touch targets <44x44px. Generic error messages. Custom controls
+without ARIA/keyboard support.

@@ -1,3 +1,1 @@
-{
-  "*": ["oxfmt --write"]
-}
+{ "*.{ts,json,md,toml,yml,yaml}": ["bun fmt"], "*.ts": ["oxlint"] }

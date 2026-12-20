@@ -4,17 +4,17 @@ description: >-
   Systematic, OWASP-informed security code review that identifies exploitable
   vulnerabilities with confidence-based reporting. Use when asked to security
   review, find vulnerabilities, check for security issues, audit security, or
-  OWASP review code. Traces data flow, checks framework mitigations, and
-  reports only high-confidence findings to minimize false positives.
+  OWASP review code. Traces data flow, checks framework mitigations, and reports
+  only high-confidence findings to minimize false positives.
 ---
 
 <!-- See NOTICE.md for attribution (getsentry/skills Apache 2.0, OWASP CC BY-SA 4.0) -->
 
 # Security Review
 
-Identify exploitable security vulnerabilities in code. Report only
-**HIGH CONFIDENCE** findings -- clear vulnerable patterns with
-attacker-controlled input confirmed through data-flow tracing.
+Identify exploitable security vulnerabilities in code. Report only **HIGH
+CONFIDENCE** findings -- clear vulnerable patterns with attacker-controlled
+input confirmed through data-flow tracing.
 
 ## Scope: Research vs. Reporting
 
@@ -308,6 +308,6 @@ random.random() for token              # FLAG: Use secrets module
 - **Location**: `file.py:456`
 - **Question**: [What needs to be verified]
 
-If no vulnerabilities found, state:
-"No high-confidence vulnerabilities identified in the reviewed scope."
+If no vulnerabilities found, state: "No high-confidence vulnerabilities
+identified in the reviewed scope."
 ````

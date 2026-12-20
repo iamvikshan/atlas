@@ -7,13 +7,13 @@ description: >-
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
 
-Recompose interface structure through stronger spatial hierarchy, alignment,
-and rhythm so content is easier to scan and interactions feel deliberate.
+Recompose interface structure through stronger spatial hierarchy, alignment, and
+rhythm so content is easier to scan and interactions feel deliberate.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -25,8 +25,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Diagnose Spatial Problems
 

@@ -1,15 +1,31 @@
 {
+  "name": "atlas",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "f": "oxfmt --write .",
-    "f:check": "oxfmt --check .",
+    "bs": "mkdir -p scripts && curl -sL https://raw.githubusercontent.com/iamvikshan/.github/main/scripts/bootstrap.sh > scripts/bootstrap.sh && chmod +x scripts/bootstrap.sh && scripts/bootstrap.sh",
+    "check": "bun check",
+    "fmt": "bun fmt",
+    "fmt:check": "bun fmt --check",
+    "generate": "bun run scripts/generateAdapters.ts",
+    "generate:check": "bun run scripts/generateAdapters.ts --check",
+    "install:host": "bun run scripts/installHost.ts",
+    "lint": "oxlint",
     "prepare": "test -d .git && husky || true",
-    "bs": "chmod +x scripts/bootstrap.sh && scripts/bootstrap.sh",
-    "upd": "apt update && apt upgrade -y && bun upgrade && bun update --latest && bun i && bun f"
+    "test": "bun test",
+    "validate:design": "bun run scripts/checkDesignCommandSync.ts && bun run scripts/checkDesignProtocol.ts",
+    "validate:plugin": "bun run scripts/validatePlugin.ts",
+    "verify": "bun run check && bun run lint && bun run fmt:check && bun run test && bun run validate:plugin && bun run validate:design"
   },
   "dependencies": {},
   "devDependencies": {
+    "@types/bun": "^1.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.0.8",
-    "oxfmt": "^0.57.0"
+    "oxlint": "^1.98.0"
+  },
+  "engines": {
+    "bun": ">=1.5.0"
   }
 }

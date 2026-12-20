@@ -1,8 +1,8 @@
 ---
 name: design-clarify
 description: >-
-  Improve unclear UX copy, error messages, microcopy, labels, and
-  instructions. Makes interfaces easier to understand and use.
+  Improve unclear UX copy, error messages, microcopy, labels, and instructions.
+  Makes interfaces easier to understand and use.
 ---
 
 <!-- Adapted from pbakaus/impeccable (Apache 2.0) -- see NOTICE.md -->
@@ -12,8 +12,8 @@ make the product easier to understand and use.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -25,8 +25,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Assess Current Copy
 
@@ -35,13 +34,11 @@ Identify what makes the text unclear or ineffective:
 1. **Find clarity problems**:
    - **Jargon**: Technical terms users won't understand
    - **Ambiguity**: Multiple interpretations possible
-   - **Passive voice**: "Your file has been uploaded" vs "We uploaded your
-     file"
+   - **Passive voice**: "Your file has been uploaded" vs "We uploaded your file"
    - **Length**: Too wordy or too terse
    - **Assumptions**: Assuming user knowledge they don't have
    - **Missing context**: Users don't know what to do or why
-   - **Tone mismatch**: Too formal, too casual, or inappropriate for
-     situation
+   - **Tone mismatch**: Too formal, too casual, or inappropriate for situation
 
 2. **Understand the context**:
    - Who's the audience? (Technical? General? First-time users?)
@@ -50,8 +47,8 @@ Identify what makes the text unclear or ineffective:
    - What's the action? (What do we want users to do?)
    - What's the constraint? (Character limits? Space limitations?)
 
-**CRITICAL**: Clear copy helps users succeed. Unclear copy creates
-frustration, errors, and support tickets.
+**CRITICAL**: Clear copy helps users succeed. Unclear copy creates frustration,
+errors, and support tickets.
 
 ## Plan Copy Improvements
 
@@ -62,8 +59,8 @@ Create a strategy for clearer communication:
 - **Tone**: How should this feel? (Helpful? Apologetic? Encouraging?)
 - **Constraints**: Length limits, brand voice, localization considerations
 
-**IMPORTANT**: Good UX writing is invisible. Users should understand
-immediately without noticing the words.
+**IMPORTANT**: Good UX writing is invisible. Users should understand immediately
+without noticing the words.
 
 ## Improve Copy Systematically
 
@@ -71,12 +68,11 @@ Refine text across these common areas:
 
 ### Error Messages
 
-**Bad**: "Error 403: Forbidden"
-**Good**: "You don't have permission to view this page. Contact your admin for
-access."
+**Bad**: "Error 403: Forbidden" **Good**: "You don't have permission to view
+this page. Contact your admin for access."
 
-**Bad**: "Invalid input"
-**Good**: "Email addresses need an @ symbol. Try: name@example.com"
+**Bad**: "Invalid input" **Good**: "Email addresses need an @ symbol. Try:
+name@example.com"
 
 **Principles**:
 
@@ -88,11 +84,10 @@ access."
 
 ### Form Labels & Instructions
 
-**Bad**: "DOB (MM/DD/YYYY)"
-**Good**: "Date of birth" (with placeholder showing format)
+**Bad**: "DOB (MM/DD/YYYY)" **Good**: "Date of birth" (with placeholder showing
+format)
 
-**Bad**: "Enter value here"
-**Good**: "Your email address" or "Company name"
+**Bad**: "Enter value here" **Good**: "Your email address" or "Company name"
 
 **Principles**:
 
@@ -104,8 +99,8 @@ access."
 
 ### Button & CTA Text
 
-**Bad**: "Click here" | "Submit" | "OK"
-**Good**: "Create account" | "Save changes" | "Got it, thanks"
+**Bad**: "Click here" | "Submit" | "OK" **Good**: "Create account" | "Save
+changes" | "Got it, thanks"
 
 **Principles**:
 
@@ -116,8 +111,8 @@ access."
 
 ### Help Text & Tooltips
 
-**Bad**: "This is the username field"
-**Good**: "Choose a username. You can change this later in Settings."
+**Bad**: "This is the username field" **Good**: "Choose a username. You can
+change this later in Settings."
 
 **Principles**:
 
@@ -128,8 +123,8 @@ access."
 
 ### Empty States
 
-**Bad**: "No items"
-**Good**: "No projects yet. Create your first project to get started."
+**Bad**: "No items" **Good**: "No projects yet. Create your first project to get
+started."
 
 **Principles**:
 
@@ -139,8 +134,8 @@ access."
 
 ### Success Messages
 
-**Bad**: "Success"
-**Good**: "Settings saved! Your changes will take effect immediately."
+**Bad**: "Success" **Good**: "Settings saved! Your changes will take effect
+immediately."
 
 **Principles**:
 
@@ -151,8 +146,8 @@ access."
 
 ### Loading States
 
-**Bad**: "Loading..." (for 30+ seconds)
-**Good**: "Analyzing your data... this usually takes 30-60 seconds"
+**Bad**: "Loading..." (for 30+ seconds) **Good**: "Analyzing your data... this
+usually takes 30-60 seconds"
 
 **Principles**:
 
@@ -163,8 +158,8 @@ access."
 
 ### Confirmation Dialogs
 
-**Bad**: "Are you sure?"
-**Good**: "Delete 'Project Alpha'? This can't be undone."
+**Bad**: "Are you sure?" **Good**: "Delete 'Project Alpha'? This can't be
+undone."
 
 **Principles**:
 
@@ -175,9 +170,8 @@ access."
 
 ### Navigation & Wayfinding
 
-**Bad**: Generic labels like "Items" | "Things" | "Stuff"
-**Good**: Specific labels like "Your projects" | "Team members" |
-"Settings"
+**Bad**: Generic labels like "Items" | "Things" | "Stuff" **Good**: Specific
+labels like "Your projects" | "Team members" | "Settings"
 
 **Principles**:
 
@@ -193,8 +187,7 @@ Every piece of copy should follow these rules:
 1. **Be specific**: "Enter email" not "Enter value"
 2. **Be concise**: Cut unnecessary words (but don't sacrifice clarity)
 3. **Be active**: "Save changes" not "Changes will be saved"
-4. **Be human**: "Oops, something went wrong" not "System error
-   encountered"
+4. **Be human**: "Oops, something went wrong" not "System error encountered"
 5. **Be helpful**: Tell users what to do, not just what happened
 6. **Be consistent**: Use same terms throughout (don't vary for variety)
 

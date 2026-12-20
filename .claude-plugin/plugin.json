@@ -1,0 +1,14 @@
+{
+  "name": "atlas",
+  "version": "3.0.0",
+  "description": "Portable agent plugin with GitHub Copilot adapters for planning, implementation, review, and developer workflows",
+  "author": { "name": "vikshan", "url": "https://github.com/iamvikshan" },
+  "homepage": "https://github.com/iamvikshan/atlas",
+  "repository": "https://github.com/iamvikshan/atlas",
+  "license": "MIT",
+  "keywords": ["orchestration", "multi-agent", "tdd", "code-review", "devops"],
+  "skills": "./skills",
+  "agents": "./com.anthropic.claude/agents",
+  "hooks": "./com.anthropic.claude/hooks/hooks.json",
+  "mcpServers": "./.mcp.json"
+}

@@ -12,8 +12,8 @@ enhance understanding, provide feedback, and create delight.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -25,8 +25,7 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 - Additional context for this skill: performance constraints and motion
   sensitivity expectations.
 
@@ -37,15 +36,14 @@ design work.
 Analyze where motion would improve the experience:
 
 1. **Identify static areas**:
-   - **Missing feedback**: Actions without visual acknowledgment (button
-     clicks, form submission, etc.)
-   - **Jarring transitions**: Instant state changes that feel abrupt
-     (show/hide, page loads, route changes)
+   - **Missing feedback**: Actions without visual acknowledgment (button clicks,
+     form submission, etc.)
+   - **Jarring transitions**: Instant state changes that feel abrupt (show/hide,
+     page loads, route changes)
    - **Unclear relationships**: Spatial or hierarchical relationships that
      aren't obvious
    - **Lack of delight**: Functional but joyless interactions
-   - **Missed guidance**: Opportunities to direct attention or explain
-     behavior
+   - **Missed guidance**: Opportunities to direct attention or explain behavior
 
 2. **Understand the context**:
    - What's the personality? (Playful vs serious, energetic vs calm)
@@ -63,8 +61,8 @@ alternatives for users who need them.
 
 Create a purposeful animation plan:
 
-- **Hero moment**: What's the ONE signature animation? (Page load? Hero
-  section? Key interaction?)
+- **Hero moment**: What's the ONE signature animation? (Page load? Hero section?
+  Key interaction?)
 - **Feedback layer**: Which interactions need acknowledgment?
 - **Transition layer**: Which state changes need smoothing?
 - **Delight layer**: Where can we surprise and delight?
@@ -78,13 +76,12 @@ Add motion systematically across these categories:
 
 ### Entrance Animations
 
-- **Page load choreography**: Stagger element reveals (100-150ms delays),
-  fade + slide combinations
+- **Page load choreography**: Stagger element reveals (100-150ms delays), fade +
+  slide combinations
 - **Hero section**: Dramatic entrance for primary content (scale, parallax, or
   creative effects)
 - **Content reveals**: Scroll-triggered animations using intersection observer
-- **Modal/drawer entry**: Smooth slide + fade, backdrop fade, focus
-  management
+- **Modal/drawer entry**: Smooth slide + fade, backdrop fade, focus management
 
 ### Micro-interactions
 
@@ -94,8 +91,7 @@ Add motion systematically across these categories:
   - Loading: Spinner or pulse state
 - **Form interactions**:
   - Input focus: Border color transition, slight scale or glow
-  - Validation: Shake on error, check mark on success, smooth color
-    transitions
+  - Validation: Shake on error, check mark on success, smooth color transitions
 - **Toggle switches**: Smooth slide + color transition (200-300ms)
 - **Checkboxes/radio**: Check mark animation, ripple effect
 - **Like/favorite**: Scale + rotation, particle effects, color transition
@@ -113,8 +109,8 @@ Add motion systematically across these categories:
 - **Page transitions**: Crossfade between routes, shared element transitions
 - **Tab switching**: Slide indicator, content fade/slide
 - **Carousel/slider**: Smooth transforms, snap points, momentum
-- **Scroll effects**: Parallax layers, sticky headers with state changes,
-  scroll progress indicators
+- **Scroll effects**: Parallax layers, sticky headers with state changes, scroll
+  progress indicators
 
 ### Feedback & Guidance
 
@@ -136,9 +132,9 @@ Add motion systematically across these categories:
 
 - Delight must reinforce product value and brand personality, not decorate
   arbitrarily.
-- Avoid generic AI delight defaults (unprompted confetti bursts, sparkle
-  trails, ambient neon glows, floating decorative blobs) unless context
-  explicitly requires them.
+- Avoid generic AI delight defaults (unprompted confetti bursts, sparkle trails,
+  ambient neon glows, floating decorative blobs) unless context explicitly
+  requires them.
 - Prefer contextual, user-earned moments tied to meaningful progress.
 
 ## Technical Implementation
@@ -207,14 +203,10 @@ Use appropriate techniques for each animation:
 // Use the Web Animations API for interactive or stateful motion.
 element.animate(
   [
-    { opacity: 0, transform: 'translateY(8px)' },
-    { opacity: 1, transform: 'translateY(0)' },
+    { opacity: 0, transform: "translateY(8px)" },
+    { opacity: 1, transform: "translateY(0)" },
   ],
-  {
-    duration: 300,
-    easing: 'cubic-bezier(0.16, 1, 0.3, 1)',
-    fill: 'both',
-  }
+  { duration: 300, easing: "cubic-bezier(0.16, 1, 0.3, 1)", fill: "both" },
 )
 
 // Framework options:
@@ -224,8 +216,7 @@ element.animate(
 
 ### Performance
 
-- **GPU acceleration**: Use `transform` and `opacity`, avoid layout
-  properties
+- **GPU acceleration**: Use `transform` and `opacity`, avoid layout properties
 - **will-change**: Add sparingly for known expensive animations
 - **Reduce paint**: Minimize repaints, use `contain` where appropriate
 - **Monitor FPS**: Ensure 60fps on target devices
@@ -246,8 +237,7 @@ element.animate(
 
 - Use bounce or elastic easing curves -- they feel dated and draw attention to
   the animation itself
-- Animate layout properties (width, height, top, left) -- use transform
-  instead
+- Animate layout properties (width, height, top, left) -- use transform instead
 - Use durations over 500ms for feedback -- it feels laggy
 - Animate without purpose -- every animation needs a reason
 - Ignore `prefers-reduced-motion` -- this is an accessibility violation
@@ -266,7 +256,7 @@ Test animations thoroughly:
 - **Doesn't block**: Users can interact during/after animations
 - **Adds value**: Makes interface clearer or more delightful
 
-Remember: Motion should enhance understanding and provide feedback, not just
-add decoration. Animate with purpose, respect performance constraints, and
-always consider accessibility. Great animation is invisible -- it just makes
-everything feel right.
+Remember: Motion should enhance understanding and provide feedback, not just add
+decoration. Animate with purpose, respect performance constraints, and always
+consider accessibility. Great animation is invisible -- it just makes everything
+feel right.

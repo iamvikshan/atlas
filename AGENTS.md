@@ -1,43 +1,67 @@
 # AGENTS.md
 
-Project conventions for the **atlas** agent plugin.
+Project conventions for the **atlas** agent plugin (v3.0.0).
 
 ---
 
 ## Overview
 
-This is a VS Code agent plugin containing markdown agent instructions, shell scripts, JSON configs, and design skills. No application code, no compile step, no test suite.
+This is an Agent Plugins 1.1 package with a single source of truth under `src/`
+and generated host adapters for GitHub Copilot / VS Code, Antigravity, Codex,
+and Claude Code, backed by strict Bun 1.5.0 TypeScript lifecycle hooks and 25
+domain skills.
 
 ## Plan Directory
 
 `.agents/plans/`
 
+## Runtime & Toolchain
+
+- Runtime: `bun >= 1.5.0` (avoid `node:*` imports; use Bun native APIs)
+- Typechecking: `bun check` (strict `tsconfig.json`)
+- Formatting: `bun fmt` (`bunfig.toml`)
+- Linting: `oxlint` (`.oxlintrc.json`)
+- Testing: `bun test` (`tests/*.test.ts`)
+- Adapter generation: `bun run generate` / `bun run generate:check`
+- Host staging: `bun run install:host <antigravity|codex|claude>`
+
 ## File Types
 
-| Extension   | Purpose                                              |
-| ----------- | ---------------------------------------------------- |
-| `.agent.md` | Agent instruction files                              |
-| `.sh`       | Hook and utility scripts                             |
-| `.ps1`      | Windows hook scripts (exception to `.sh` convention) |
-| `.json`     | Plugin manifest, hook configs, MCP configs           |
-| `.md`       | Skills, docs, references                             |
+| Extension   | Purpose                                                      |
+| ----------- | ------------------------------------------------------------ |
+| `.agent.md` | Copilot agent definitions under `com.github.copilot/agents/` |
+| `.ts`       | Bun-native hook, generator, installer, and validation code   |
+| `.sh`       | POSIX hook launcher (`launch.sh`)                            |
+| `.ps1`      | Windows hook launcher (`launch.ps1`)                         |
+| `.json`     | Plugin manifests, hook configs, MCP configs, tooling         |
+| `.toml`     | Codex agent definitions and Bun configuration                |
+| `.md`       | Source agents (`src/agents/`), Antigravity/Claude adapters   |
 
 ## Naming Conventions
 
-- File names: `kebab-case`
-- Agent names in prose: `**bold**` (e.g., **atlas**, **ekko**)
-- Skill directories: `kebab-case` under `skills/`
-- Hook scripts: `kebab-case.sh` under `scripts/hooks/` (Windows exception: `kebab-case.ps1` mirrors each `.sh` hook)
+- Markdown, JSON, and skill directory names: `kebab-case`
+- TypeScript source files: `camelCase.ts`
+- Agent names in prose: `**bold**` (e.g., **atlas**, **prometheus**, **killua**,
+  **sentry**)
 
 ## Quality Gates
 
-- `scripts/check-design-command-sync.sh` -- verifies design command inventory is synchronized across docs, agents, and skills
-- `scripts/check-design-protocol.sh` -- verifies design skill protocol/preparation invariants
+- `bun run verify` -- runs `bun check`, `oxlint`, `bun fmt --check`, `bun test`,
+  `scripts/validatePlugin.ts` (including generated-adapter drift checks),
+  `scripts/checkDesignCommandSync.ts`, and `scripts/checkDesignProtocol.ts`
 - **sentry** review is mandatory for all changes
 
 ## Conventions
 
+- Edit canonical personas in `src/agents/*.md` and MCP definitions in
+  `src/mcp.json`, then run `bun run generate` -- never hand-edit generated
+  adapter files
 - No emojis in any output -- ASCII symbols only
 - Agent instruction files use `---` YAML frontmatter for metadata
 - Skills use `SKILL.md` + optional `NOTICE.md` for attribution
-- Shell scripts use `set -euo pipefail` with jq-based parsing
+- Portable Agent Plugins 1.1 components use root `plugin.json`, `mcp.json`, and
+  `hooks.json`
+- Host-specific adapters live in `com.github.copilot/`,
+  `com.google.antigravity/`, `com.anthropic.claude/`, `.claude-plugin/`,
+  `agents/`, `.codex/agents/`, `mcp_config.json`, and `.mcp.json`
+- Hook launchers fail open when the Bun runner is unavailable or errors

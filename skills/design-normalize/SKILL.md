@@ -13,8 +13,8 @@ standards, aesthetics, and established patterns.
 
 ## MANDATORY PREPARATION
 
-Follow `/frontend-design` and its `Context Gathering Protocol` before any
-design work.
+Follow `/frontend-design` and its `Context Gathering Protocol` before any design
+work.
 
 - Design work must not proceed without confirmed context.
 - Required context includes: target audience, primary use cases, and brand
@@ -26,16 +26,14 @@ design work.
   2. `DESIGN.md`.
   3. `teach-design` (required on cold start).
 - Stop condition: if the required context is still missing, STOP and run
-  `teach-design` first. Do not continue this skill until context is
-  confirmed.
+  `teach-design` first. Do not continue this skill until context is confirmed.
 
 ## Plan
 
 Before making changes, deeply understand the context:
 
-1. **Discover the design system**: Search for design system documentation,
-   UI guidelines, component libraries, or style guides. Study until you
-   understand:
+1. **Discover the design system**: Search for design system documentation, UI
+   guidelines, component libraries, or style guides. Study until you understand:
    - Core design principles and aesthetic direction
    - Target audience and personas
    - Component patterns and conventions
@@ -72,8 +70,8 @@ Systematically address all inconsistencies across these dimensions:
   Ensure props and variants match established patterns.
 - **Motion and Interaction**: Match animation timing, easing, and interaction
   patterns to other features.
-- **Responsive Behavior**: Ensure breakpoints and responsive patterns align
-  with design system standards.
+- **Responsive Behavior**: Ensure breakpoints and responsive patterns align with
+  design system standards.
 - **Accessibility**: Verify contrast ratios, focus states, ARIA labels match
   design system requirements.
 - **Progressive Disclosure**: Match information hierarchy and complexity
@@ -90,10 +88,10 @@ Systematically address all inconsistencies across these dimensions:
 
 After normalization:
 
-- **Consolidate reusable components**: If you created new components that
-  should be shared, move them to the design system or shared UI path.
-- **Remove orphaned code**: Delete unused implementations, styles, or files
-  made obsolete by normalization.
+- **Consolidate reusable components**: If you created new components that should
+  be shared, move them to the design system or shared UI path.
+- **Remove orphaned code**: Delete unused implementations, styles, or files made
+  obsolete by normalization.
 - **Verify quality**: Lint, type-check, and test. Ensure normalization did not
   introduce regressions.
 - **Ensure DRYness**: Look for duplication introduced during refactoring and

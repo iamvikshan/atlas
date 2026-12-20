@@ -2,7 +2,9 @@
 
 ## Color Spaces: Use OKLCH
 
-**Stop using HSL.** Use OKLCH (or LCH) instead. It's perceptually uniform, meaning equal steps in lightness _look_ equal -- unlike HSL where 50% lightness in yellow looks bright while 50% in blue looks dark.
+**Stop using HSL.** Use OKLCH (or LCH) instead. It's perceptually uniform,
+meaning equal steps in lightness _look_ equal -- unlike HSL where 50% lightness
+in yellow looks bright while 50% in blue looks dark.
 
 ```css
 /* OKLCH: lightness (0-100%), chroma (0-0.4+), hue (0-360) */
@@ -11,7 +13,9 @@
 --color-primary-dark: oklch(35% 0.12 250);
 ```
 
-**Key insight**: As you move toward white or black, reduce chroma (saturation). High chroma at extreme lightness looks garish. A light blue at 85% lightness needs ~0.08 chroma, not the 0.15 of your base color.
+**Key insight**: As you move toward white or black, reduce chroma (saturation).
+High chroma at extreme lightness looks garish. A light blue at 85% lightness
+needs ~0.08 chroma, not the 0.15 of your base color.
 
 ## Building Functional Palettes
 
@@ -33,7 +37,8 @@
 --gray-900: oklch(15% 0.01 250);
 ```
 
-The chroma is tiny (0.01) but perceptible. It creates subconscious cohesion between your brand color and your UI.
+The chroma is tiny (0.01) but perceptible. It creates subconscious cohesion
+between your brand color and your UI.
 
 ### Palette Structure
 
@@ -46,7 +51,8 @@ A complete system needs:
 | **Semantic** | Success, error, warning, info | 4 colors, 2-3 shades each |
 | **Surface**  | Cards, modals, overlays       | 2-3 elevation levels      |
 
-**Skip secondary/tertiary unless you need them.** Most apps work fine with one accent color. Adding more creates decision fatigue and visual noise.
+**Skip secondary/tertiary unless you need them.** Most apps work fine with one
+accent color. Adding more creates decision fatigue and visual noise.
 
 ### The 60-30-10 Rule (Applied Correctly)
 
@@ -56,7 +62,8 @@ This rule is about **visual weight**, not pixel count:
 - **30%**: Secondary colors -- text, borders, inactive states
 - **10%**: Accent -- CTAs, highlights, focus states
 
-The common mistake: using the accent color everywhere because it's "the brand color." Accent colors work _because_ they're rare. Overuse kills their power.
+The common mistake: using the accent color everywhere because it's "the brand
+color." Accent colors work _because_ they're rare. Overuse kills their power.
 
 ## Contrast & Accessibility
 
@@ -69,22 +76,30 @@ The common mistake: using the accent color everywhere because it's "the brand co
 | UI components, icons            | 3:1        | 4.5:1      |
 | Non-essential decorations       | None       | None       |
 
-**The gotcha**: If placeholder text is needed to understand or complete the field, treat it like instructional copy and make it meet 4.5:1. Better yet, keep a visible label and avoid relying on placeholder text alone.
+**The gotcha**: If placeholder text is needed to understand or complete the
+field, treat it like instructional copy and make it meet 4.5:1. Better yet, keep
+a visible label and avoid relying on placeholder text alone.
 
 ### Dangerous Color Combinations
 
 These commonly fail contrast or cause readability issues:
 
 - Light gray text on white (the #1 accessibility fail)
-- **Low-contrast gray text on colored backgrounds** -- gray often looks washed out on color. If you need de-emphasis, derive the foreground from the background hue or use carefully tested transparency that still meets contrast
-- Red text on green background (or vice versa) -- 8% of men can't distinguish these
+- **Low-contrast gray text on colored backgrounds** -- gray often looks washed
+  out on color. If you need de-emphasis, derive the foreground from the
+  background hue or use carefully tested transparency that still meets contrast
+- Red text on green background (or vice versa) -- 8% of men can't distinguish
+  these
 - Blue text on red background (vibrates visually)
 - Yellow text on white (almost always fails)
 - Thin light text on images (unpredictable contrast)
 
 ### Never Use Pure Gray or Pure Black
 
-Pure gray (`oklch(50% 0 0)`) and pure black (`#000`) don't exist in nature -- real shadows and surfaces always have a color cast. Even a chroma of 0.005-0.01 is enough to feel natural without being obviously tinted. (See tinted neutrals example above.)
+Pure gray (`oklch(50% 0 0)`) and pure black (`#000`) don't exist in nature --
+real shadows and surfaces always have a color cast. Even a chroma of 0.005-0.01
+is enough to feel natural without being obviously tinted. (See tinted neutrals
+example above.)
 
 ### Testing
 
@@ -109,7 +124,7 @@ You can't just swap colors. Dark mode requires different design decisions:
 
 ```css
 /* Dark mode depth via surface color, not shadow */
-:root[data-theme='dark'] {
+:root[data-theme="dark"] {
   --surface-1: oklch(15% 0.01 250);
   --surface-2: oklch(20% 0.01 250);
   --surface-3: oklch(25% 0.01 250);
@@ -121,12 +136,20 @@ You can't just swap colors. Dark mode requires different design decisions:
 
 ### Token Hierarchy
 
-Use two layers: primitive tokens (`--blue-500`) and semantic tokens (`--color-primary: var(--blue-500)`). For dark mode, only redefine the semantic layer -- primitives stay the same.
+Use two layers: primitive tokens (`--blue-500`) and semantic tokens
+(`--color-primary: var(--blue-500)`). For dark mode, only redefine the semantic
+layer -- primitives stay the same.
 
 ## Alpha Is A Design Smell
 
-Heavy use of transparency (rgba, hsla) usually means an incomplete palette. Alpha creates context-dependent contrast and compositing differences, so define explicit overlay colors for each context instead. Exception: focus rings, overlays, and interactive states where transparency is purposeful and contrast is still tested.
+Heavy use of transparency (rgba, hsla) usually means an incomplete palette.
+Alpha creates context-dependent contrast and compositing differences, so define
+explicit overlay colors for each context instead. Exception: focus rings,
+overlays, and interactive states where transparency is purposeful and contrast
+is still tested.
 
 ---
 
-**Avoid**: Relying on color alone to convey information. Creating palettes without clear roles for each color. Using pure black (#000) for large areas. Skipping color blindness testing (8% of men affected).
+**Avoid**: Relying on color alone to convey information. Creating palettes
+without clear roles for each color. Using pure black (#000) for large areas.
+Skipping color blindness testing (8% of men affected).

@@ -1,0 +1,31 @@
+[test]
+pathIgnorePatterns = ["**/*.spec.ts"]
+
+[fmt]
+printWidth = 80
+tabWidth = 2
+useTabs = false
+semi = false
+singleQuote = false
+jsxSingleQuote = true
+quoteProps = "as-needed"
+trailingComma = "all"
+bracketSpacing = true
+arrowParens = "always"
+objectWrap = "collapse"
+proseWrap = "always"
+endOfLine = "lf"
+embeddedLanguageFormatting = "auto"
+sortPackageJson = { sortScripts = true }
+jsdoc = true
+sortImports = true
+ignorePatterns = [
+  ".DS_Store",
+  "node_modules/",
+  "*.lock",
+  "CHANGELOG.md",
+  ".husky/_/",
+  "*.tsbuildinfo",
+  ".agents/**",
+  ".git/**",
+]

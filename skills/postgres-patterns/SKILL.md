@@ -2,9 +2,9 @@
 name: postgres-patterns
 description: >-
   PostgreSQL best practices for query performance, connection management,
-  security, schema design, concurrency, data access patterns, monitoring,
-  and advanced features. Use when writing, reviewing, or optimizing SQL
-  queries, database schemas, RLS policies, or Postgres configurations.
+  security, schema design, concurrency, data access patterns, monitoring, and
+  advanced features. Use when writing, reviewing, or optimizing SQL queries,
+  database schemas, RLS policies, or Postgres configurations.
 ---
 
 <!-- See README.md for attribution. -->
@@ -31,8 +31,8 @@ organized by priority -- address CRITICAL items before lower tiers.
 
 ### Always EXPLAIN before optimizing
 
-Never guess at query performance. Use `EXPLAIN (ANALYZE, BUFFERS)` to see
-the actual execution plan.
+Never guess at query performance. Use `EXPLAIN (ANALYZE, BUFFERS)` to see the
+actual execution plan.
 
 ```sql
 -- WRONG: Guessing that an index will help
@@ -88,8 +88,8 @@ SELECT * FROM (
 ) sub WHERE created_at > now() - interval '1 day';
 ```
 
-In PG 12+, the planner can inline CTEs automatically. Use `MATERIALIZED`
-or `NOT MATERIALIZED` to be explicit when it matters.
+In PG 12+, the planner can inline CTEs automatically. Use `MATERIALIZED` or
+`NOT MATERIALIZED` to be explicit when it matters.
 
 ---
 
@@ -97,9 +97,9 @@ or `NOT MATERIALIZED` to be explicit when it matters.
 
 ### Use a connection pooler
 
-PostgreSQL forks a process per connection. Default `max_connections` is 100
-and each connection consumes ~10 MB of RAM. Applications that open many
-short-lived connections (serverless, microservices) exhaust this fast.
+PostgreSQL forks a process per connection. Default `max_connections` is 100 and
+each connection consumes ~10 MB of RAM. Applications that open many short-lived
+connections (serverless, microservices) exhaust this fast.
 
 Place a pooler (PgBouncer, pgcat, or cloud-native equivalent) in front of
 Postgres. Configure one pool per logical database.
@@ -122,8 +122,7 @@ ALTER DATABASE mydb SET idle_in_transaction_session_timeout = '30s';
 ### Connection discipline
 
 - Size connection pools to ~25% of `max_connections` per application
-- Use `statement` or `transaction` pooling mode (not `session` for
-  serverless)
+- Use `statement` or `transaction` pooling mode (not `session` for serverless)
 - Monitor `pg_stat_activity` for idle-in-transaction connections
 
 ---
@@ -132,8 +131,8 @@ ALTER DATABASE mydb SET idle_in_transaction_session_timeout = '30s';
 
 ### Enable RLS on all user-data tables
 
-Any table that stores user-specific data MUST have RLS enabled. Without
-it, any authenticated user can read all rows.
+Any table that stores user-specific data MUST have RLS enabled. Without it, any
+authenticated user can read all rows.
 
 ```sql
 -- WRONG: No RLS -- any authenticated query returns all rows
@@ -154,8 +153,8 @@ CREATE POLICY documents_owner_policy ON documents
 
 ### SECURITY DEFINER bypasses RLS
 
-Functions declared `SECURITY DEFINER` run with the privileges of the
-function owner, not the caller. This bypasses RLS.
+Functions declared `SECURITY DEFINER` run with the privileges of the function
+owner, not the caller. This bypasses RLS.
 
 ```sql
 -- WARNING: This function bypasses RLS on the documents table
@@ -169,9 +168,9 @@ AS $$
 $$;
 ```
 
-Use `SECURITY DEFINER` only for administrative helper functions. Always
-set `search_path = ''` to prevent search-path injection. Prefer
-`SECURITY INVOKER` (the default) for application functions.
+Use `SECURITY DEFINER` only for administrative helper functions. Always set
+`search_path = ''` to prevent search-path injection. Prefer `SECURITY INVOKER`
+(the default) for application functions.
 
 ### Row-level policies over app-layer WHERE
 
@@ -194,8 +193,8 @@ SELECT * FROM documents;
 
 ### gen_random_uuid() over serial for PKs
 
-UUIDs are globally unique regardless of table or shard. Serial IDs leak
-row count and ordering information.
+UUIDs are globally unique regardless of table or shard. Serial IDs leak row
+count and ordering information.
 
 ```sql
 -- WRONG for new tables
@@ -211,8 +210,8 @@ CREATE TABLE orders (
 
 ### Always TIMESTAMPTZ, not TIMESTAMP
 
-`TIMESTAMP` (without time zone) silently discards timezone information,
-leading to bugs when servers or users cross time zones.
+`TIMESTAMP` (without time zone) silently discards timezone information, leading
+to bugs when servers or users cross time zones.
 
 ```sql
 -- WRONG
@@ -228,8 +227,8 @@ CREATE TABLE events (
 
 ### Partial indexes for sparse conditions
 
-When a query filters on a rare condition, a partial index is smaller and
-faster than a full index.
+When a query filters on a rare condition, a partial index is smaller and faster
+than a full index.
 
 ```sql
 -- Full index: includes all rows, most of which are NOT 'pending'
@@ -311,8 +310,8 @@ SELECT pg_advisory_unlock(hashtext('invoice-generation'));
 
 ### Short transactions
 
-Long transactions hold locks, block autovacuum, and increase transaction
-ID wraparound risk. Keep transactions as short as possible.
+Long transactions hold locks, block autovacuum, and increase transaction ID
+wraparound risk. Keep transactions as short as possible.
 
 ```sql
 -- WRONG: Long transaction with external HTTP call in the middle
@@ -347,8 +346,8 @@ FOR UPDATE NOWAIT;
 
 ### Eliminate N+1 with CTEs and lateral joins
 
-Fetching related rows in a loop (one query per parent row) is the most
-common performance mistake in application code.
+Fetching related rows in a loop (one query per parent row) is the most common
+performance mistake in application code.
 
 ```sql
 -- WRONG: N+1 from application code
@@ -373,8 +372,8 @@ CROSS JOIN LATERAL (
 
 ### COPY over INSERT for bulk loading
 
-For loading more than a few hundred rows, `COPY` is orders of magnitude
-faster than individual INSERT statements.
+For loading more than a few hundred rows, `COPY` is orders of magnitude faster
+than individual INSERT statements.
 
 ```sql
 -- WRONG: Row-by-row inserts
@@ -454,8 +453,8 @@ WHERE kl.granted;
 
 ### Track autovacuum
 
-Dead tuples trigger autovacuum. If autovacuum falls behind, table bloat
-grows and queries slow down.
+Dead tuples trigger autovacuum. If autovacuum falls behind, table bloat grows
+and queries slow down.
 
 ```sql
 SELECT
@@ -482,8 +481,8 @@ ALTER DATABASE mydb SET log_min_duration_statement = 500;
 
 ### GIN indexes for JSONB and full-text search
 
-GIN indexes support containment (`@>`), existence (`?`), and full-text
-`@@` operators.
+GIN indexes support containment (`@>`), existence (`?`), and full-text `@@`
+operators.
 
 ```sql
 -- JSONB containment queries
@@ -526,8 +525,8 @@ SELECT * FROM articles WHERE search_vector @@ to_tsquery('postgres & patterns');
 
 ### PostGIS: use ST_DWithin, not ST_Distance
 
-`ST_DWithin` uses spatial indexes. `ST_Distance` computes distance for
-every row, then filters.
+`ST_DWithin` uses spatial indexes. `ST_Distance` computes distance for every
+row, then filters.
 
 ```sql
 -- WRONG: Computes distance for all rows, then filters

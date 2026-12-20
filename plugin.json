@@ -1,19 +1,11 @@
 {
+  "$schema": "https://agent-plugins.org/schemas/1.1.0/plugin.schema.json",
   "name": "atlas",
-  "description": "Multi-agent orchestration system for GitHub Copilot -- planning, implementation, review, and commit through intelligent agent delegation",
-  "version": "2.0.2",
-  "author": {
-    "name": "vikshan",
-    "url": "https://github.com/iamvikshan"
-  },
+  "description": "Portable agent plugin with GitHub Copilot adapters for planning, implementation, review, and developer workflows",
+  "version": "3.0.0",
+  "author": { "name": "vikshan", "url": "https://github.com/iamvikshan" },
   "homepage": "https://github.com/iamvikshan/atlas",
   "repository": "https://github.com/iamvikshan/atlas",
   "license": "MIT",
-  "keywords": ["orchestration", "multi-agent", "tdd", "code-review", "devops"],
-  "category": "developer-tools",
-  "tags": ["vscode", "copilot", "plugin", "agents", "hooks", "mcp"],
-  "agents": "agents/",
-  "skills": "skills/",
-  "hooks": "hooks/quality.json",
-  "mcpServers": "plugins/.mcp.jsonc"
+  "keywords": ["orchestration", "multi-agent", "tdd", "code-review", "devops"]
 }
