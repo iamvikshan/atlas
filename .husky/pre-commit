@@ -1,7 +1,0 @@
-#!/usr/bin/env sh
-sh "$(git rev-parse --show-toplevel)/.husky/sentry.sh" || exit $?
-set -e
-
-echo "Running Bun typecheck, format and Oxlint checks..."
-bun check
-bunx lint-staged

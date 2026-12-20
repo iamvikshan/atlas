@@ -24,7 +24,6 @@ ignorePatterns = [
   "node_modules/",
   "*.lock",
   "CHANGELOG.md",
-  ".husky/_/",
   "*.tsbuildinfo",
   ".agents/**",
   ".git/**",
